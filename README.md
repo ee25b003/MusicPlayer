@@ -39,7 +39,7 @@ Install the required Python libraries using `pip`:
 ```bash
 pip install curses
 pip install python-vlc
-pip install yt_dlp
+pip install yt-dlp
 pip install requests
 ```
 
