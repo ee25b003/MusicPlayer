@@ -164,7 +164,7 @@ def add_to_playlist(stdscr):
     stdscr.nodelay(False)
     curses.curs_set(1)
     stdscr.clear()
-    stdscr.addstr(0, 0, "Type song name: ")
+    stdscr.addstr(0, 0, "Type song name (press ESC to return): ")
     stdscr.refresh()
 
     input_str = ""
@@ -175,14 +175,14 @@ def add_to_playlist(stdscr):
             break
         elif key in (curses.KEY_BACKSPACE, "\b", "\x7f"):
             input_str = input_str[:-1]
-            stdscr.move(0, len("Type song name: ") + len(input_str))
+            stdscr.move(0, len("Type song name (press ESC to return): ") + len(input_str))
             stdscr.clrtoeol()
         elif key == "\x1b":  # Escape key
             return
         elif isinstance(key, str) and key.isprintable():
             input_str += key
         
-        stdscr.addstr(0, len("Type song name: "), input_str)
+        stdscr.addstr(0, len("Type song name (press ESC to return): "), input_str)
         stdscr.refresh()
     
     curses.curs_set(0)
@@ -364,7 +364,7 @@ def web_search(stdscr):
     while True:
         curses.curs_set(1)
         stdscr.clear()
-        stdscr.addstr(0, 0, "Type song name: ")
+        stdscr.addstr(0, 0, "Type song name (press ESC to return): ")
         stdscr.refresh()
 
         input_str = ""
@@ -375,14 +375,14 @@ def web_search(stdscr):
                 break
             elif key in (curses.KEY_BACKSPACE, "\b", "\x7f"):
                 input_str = input_str[:-1]
-                stdscr.move(0, len("Type song name: ") + len(input_str))
+                stdscr.move(0, len("Type song name (press ESC to return): ") + len(input_str))
                 stdscr.clrtoeol()
             elif key == "\x1b":
                 return
             elif isinstance(key, str) and key.isprintable():
                 input_str += key
             
-            stdscr.addstr(0, len("Type song name: "), input_str)
+            stdscr.addstr(0, len("Type song name (press ESC to return): "), input_str)
             stdscr.refresh()
         
         curses.curs_set(0)
